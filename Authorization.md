@@ -1,3 +1,5 @@
+# Core part
+
 We use token-based authentication, concretely JSON Web Token authentication plugin - [Simple JWT](https://django-rest-framework-simplejwt.readthedocs.io/en/latest/). 
 
 **To incorporate this plugin, we had to make following adjustements:**
@@ -53,3 +55,6 @@ To be able to proccess authetication request data, following serializers are def
 
 ## Custom authentication backend
 For defining custom `authenticate` function we have `UserAuthBackend` defined. It expects `HTTP_AUTHORIZATION` in request header and from that extracts username (email). From this it finds and returns corresponding user, or throws exception if something goes wrong (e.g. user does not exist, authorization token is incorrect).
+
+# Dashboard part
+TODO
