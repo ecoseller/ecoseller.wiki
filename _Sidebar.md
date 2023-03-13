@@ -1,13 +1,20 @@
 <details>
-  <summary>User documetation</summary>
+  <summary>## User documetation</summary>
 </details>
-
+***
 <details>
-  <summary>Programming documentation</summary>
+  <summary>## Programming documentation</summary>
 
-  1. Core
-     * [[ Authorization | Authorization#core-part]]
-  2. Dashboard
-     * [[ Authorization | Authorization#dashboard-part]]
-  3. Storefront
+   <details>
+      <summary>1. Core</summary>
+         * [[ Authorization | Authorization#core-part]]
+   </details>
+   <details>
+      <summary>2. Dashboard</summary>
+         * [[ Authorization | Authorization#dashboard-part]]
+   </details>
+   <details>
+      <summary>3. Storefront</summary>
+         * [[ Authorization | Authorization#storefront-part]]
+   </details>
 </details>
