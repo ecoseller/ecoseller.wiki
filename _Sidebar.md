@@ -1,8 +1,8 @@
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/ecoseller/ecoseller/blob/master/docs/images/e.io-white.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/ecoseller/ecoseller/blob/master/docs/images/e.io-black.svg">
-  <img alt="Shows an illustrated sun in light mode and a moon with stars in dark mode." src="https://github.com/ecoseller/ecoseller/blob/master/docs/images/e.io-white.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/ecoseller/ecoseller/blob/master/docs/images/e.io-white.svg"  width="10%">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/ecoseller/ecoseller/blob/master/docs/images/e.io-black.svg"  width="10%">
+  <img alt="Shows an illustrated sun in light mode and a moon with stars in dark mode." src="https://github.com/ecoseller/ecoseller/blob/master/docs/images/e.io-black.svg" width="10%">
 </picture>
 
 <h1>ecoseller.io</h1>
