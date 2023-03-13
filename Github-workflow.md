@@ -25,8 +25,10 @@ When working on a project, it is important to have a workflow that is easy to un
     git push origin T-<task-number>
     ```
 - First push to remote branch will create pull request - go to the project github page and click on *Compare & pull request* button
+
   <img src="https://github.com/ecoseller/ecoseller/blob/master/docs/images/git_pull_request.png" width="80%" height="80%">
-- If you are not done with the feature/bug yet, mark this pull request as draft§
+- If you are not done with the feature/bug yet, mark this pull request as draft
+
 <img src="https://github.com/ecoseller/ecoseller/blob/master/docs/images/git_pull_request_2.png" width="80%" height="80%">
 
 5. After feature/bug is done, mark pull request as ready and send it to review
