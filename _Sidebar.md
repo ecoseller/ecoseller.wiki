@@ -1,5 +1,5 @@
-![ecoseller.io](https://github.com/ecoseller/ecoseller/blob/master/docs/images/e.io-black.svg##gh-light-mode-only)
-![ecoseller.io](https://github.com/ecoseller/ecoseller/blob/master/docs/images/e.io-white.svg##gh-dark-mode-only)
+![ecoseller.io](https://github.com/ecoseller/ecoseller/blob/master/docs/images/e.io-black.svg#gh-light-mode-only)
+![ecoseller.io](https://github.com/ecoseller/ecoseller/blob/master/docs/images/e.io-white.svg#gh-dark-mode-only)
 
 <h1>ecoseller.io</h1>
 
