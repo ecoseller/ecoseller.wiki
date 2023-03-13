@@ -1,9 +1,11 @@
 <details>
-  <summary>## User documetation</summary>
+  <summary>User documetation</summary>
 </details>
+
 ***
+
 <details>
-  <summary>## Programming documentation</summary>
+  <summary>Programming documentation</summary>
 
    <details>
       <summary>1. Core</summary>
