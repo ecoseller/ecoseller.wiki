@@ -1,5 +1,9 @@
-![ecoseller.io](https://github.com/ecoseller/ecoseller/blob/master/docs/images/e.io-black.svg#gh-light-mode-only)
-![ecoseller.io](https://github.com/ecoseller/ecoseller/blob/master/docs/images/e.io-white.svg#gh-dark-mode-only)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/ecoseller/ecoseller/blob/master/docs/images/e.io-white.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/ecoseller/ecoseller/blob/master/docs/images/e.io-black.svg">
+  <img alt="Shows an illustrated sun in light mode and a moon with stars in dark mode." src="https://github.com/ecoseller/ecoseller/blob/master/docs/images/e.io-white.svg">
+</picture>
 
 <h1>ecoseller.io</h1>
 
@@ -12,7 +16,7 @@
     <h3>1. Core</h3>
       * [[ Authorization | Authorization#core-part]]
    <h3>2. Dashboard</h3>
-         * [[ Authorization | Authorization#dashboard-part]]
+      * [[ Authorization | Authorization#dashboard-part]]
    <h3>3. Storefront</h3>
-         * [[ Authorization | Authorization#storefront-part]]
+      * [[ Authorization | Authorization#storefront-part]]
 </details>
