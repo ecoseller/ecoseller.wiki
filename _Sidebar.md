@@ -1,7 +1,7 @@
 ### User documentation
 ### Programming documentation
 1. Core
- * [[ Authorization | Authorization#Authorization]]
+ * [[ Authorization | Authorization#core-part]]
 2. Dashboard
- * [[ Authorization | Authorization#Authorization]]
+ * [[ Authorization | Authorization#dashboard-part]]
 3. Storefront
