@@ -57,4 +57,21 @@ To be able to proccess authetication request data, following serializers are def
 For defining custom `authenticate` function we have `UserAuthBackend` defined. It expects `HTTP_AUTHORIZATION` in request header and from that extracts username (email). From this it finds and returns corresponding user, or throws exception if something goes wrong (e.g. user does not exist, authorization token is incorrect).
 
 # Dashboard part
-TODO
+ JWT tokens are stored in cookies on client side. For automized token usage in each request, we use [Axios interceptors](https://axios-http.com/docs/interceptors).
+
+## Axios
+We have defined 2 axios instances:
+* **Public** - used for requests that do not require JWT tokens in their header.
+* **Private** -  implements interceptors for both request and response to incorporate token workflow.
+
+### Request interceptor
+Takes access token from cookies and appends it to request header in following format: `authorization: JWT ${accessToken}`
+
+### Response interceptor
+If there is no error in response, it is send further without modification. If there is error, we check whether it is due to wrong authorization. If so, we try to obtain new access token via refresh token and pass it in config further.
+
+## Login page
+Login page is using private axios instance to post request with user credentials. If authorization on backend was successful, it then saves access and refresh tokens to clients cookies.
+
+## Logout page
+Logout page is using private axios instance to post request on `user/logout` endpoint with refresh token (to get it blacklisted) and then removes refresh and access tokens from clients cookies.
