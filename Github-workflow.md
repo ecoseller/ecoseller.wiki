@@ -80,3 +80,23 @@ git checkout -b T-<task-number>
 - `git reset HEAD~<number>` - moves `HEAD` pointer `<number>` commits behind
   - `--hard` option - discards local changes
   - `--soft` option - keeps local changes![git_pull_request.png]
+
+## Continuous integration
+
+We use [Github actions](https://docs.github.com/en/actions) for CI.  
+There are multiple jobs set up (1 for each project component + action for docker compose), which automatically run on every commit to `master` branch
+and pull request update.
+
+### What to do if CI jobs fail
+See the error in Github Action detail.
+
+If it's a linter/formatter error, see the README file of corresponding component.
+- [backend](https://github.com/ecoseller/ecoseller/tree/master/src/backend/README.md)
+- [dashboard](https://github.com/ecoseller/ecoseller/tree/master/src/dashboard/README.md)
+- [storefront](https://github.com/ecoseller/ecoseller/tree/master/src/storefront/README.md)
+- [HTTP library](https://github.com/ecoseller/ecoseller/tree/master/src/http-library/README.md)
+- [recommender](https://github.com/ecoseller/ecoseller/blob/master/src/recommender_system/README.md)
+
+Follow the instructions for linting / formatting.
+
+After everything works locally, commit and push the changes, CI jobs will start automatically.
