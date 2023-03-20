@@ -17,6 +17,7 @@
 ### 2. Dashboard
 
 * [[ Authorization | Authorization#dashboard-part]]
+* [[ Main layout | Dashboard layout ]]
 
 ### 3. Storefront
 
