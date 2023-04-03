@@ -75,3 +75,121 @@ Login page is using private axios instance to post request with user credentials
 
 ## Logout page
 Logout page is using private axios instance to post request on `user/logout` endpoint with refresh token (to get it blacklisted) and then removes refresh and access tokens from clients cookies.
+
+# Permissions
+Another important part of our authorization system are permissions. To explain this concept fully, we will go through following sections:
+1. DRF Permissions vs our permissions
+2. Roles config
+3. RolesManager
+4. Initial roles definitions and their loading
+5. Protecting views with permissions
+
+## DRF Permissions vs our permissions
+To have better control over permissions representation and their grouping, we created 2 new models: 
+* `ManagerPermission` - for permission representation. It consists of
+  * name - name of permission with predefined format: *<model_name>*_*<permission_type>*_permission.
+  * model - name of model to which this permission corresponds
+  * description - text description of permission
+  * type - type of permission. Enum of 4 possible values:
+    * view
+    * add
+    * change
+    * delete
+* `ManagerGroup` - for group representation. It consists of
+  * name - name of group
+  * description - text description of group
+  * permissions - M2M field to permissions of which this group consists.
+
+Each group/permission should be convertable to DRF group/permission.
+
+## Roles config
+We allow user to define some initial roles which will be created on the start of the application. These roles are defined via config (`roles.json`) in following json format:
+```
+[
+    {
+        "Role1" : {
+            "permissions" : [
+                {
+                    "name" : "Permission1",
+                    "description" : "Permission1 description"
+                    "type" : "ADD",
+                    "model" : "Model1"
+                },
+                {
+                    "name" : "Permission2",
+                    "description" : "Permission2 description",
+                    "type" : "CHANGE",
+                    "model" : "Model1"
+                },
+                {
+                    "name" : "Permission3",
+                    "description" : "Permission3 description",
+                    "type" : "DELETE",
+                    "model" : "Model2"
+                }
+            ],
+            "decription" : "Description of Role1",
+            "name" : "Role1Name"
+        }
+    },
+    {
+        "Role2" :{
+                "permissions" : [
+                    {               
+                        "name" : "Permission4",
+                        "description" : "Permission4 description",
+                        "type" : "VIEW",
+                        "model" : "Model1"
+                    },
+                    {
+                        "name" : "Permission5",
+                        "description" : "Permission5 description"
+                        "type" : "DELETE",
+                        "model" : "Model3"
+                    },
+                    {
+                        "name" : "Permission6",
+                        "description" : "Permission6 description",
+                        "type" : "CHANGE",
+                        "model" : "Model3"
+                    },
+                    {
+                        "name" : "Permission1",
+                        "description" : "Permission1 description"
+                        "type" : "ADD",
+                        "model" : "Model1"
+                    }
+                ]
+                "description" : "Description of Role2",
+                "name" : "Role2Name"
+            }
+    }
+]
+```
+
+## RolesManager
+`RolesManager` is our internal python class for handling permissions and (almost) everything related to them. It consists purely of static methods, so we can call them anywhere across the code. 
+
+Its main usage is:
+* Loading initial predefined roles from config and creating `ManagerGroup` and `ManagerPermission` objects from it
+* Conversion between `DRF Group` and `ManagerGroup`, and also between `DRF Permission` and `ManagerPermission`
+
+## Initial roles definitions and their loading
+As mentioned earlier, we have `roles.json` config file which has initial roles definition and `RolesManager` class which is responsible for loading it. We achieved this behaviour by following adjustments:
+1. We created `initial_data.py` file along with `populate_groups` method in it. In this method, we :
+   1. load `roles.json` config with `RolesManager` class and create instances of `ManagerGroup` and `ManagerPermission`
+   2. Create DRF Groups from loaded `ManagerGroup` objects
+   3. Create general DRF permissions from `app_config`
+   4. Convert all DRF permissions to `ManagerPermission` objects
+   5. Assign `ManagerPermission` objects to corresponding `ManagerGroup` objects
+2. We put `populate_groups` method in our `user` migration file `0002_auto_20230316_1534.py` in `operations` part - this will ensure that when this migration runs, it will also trigger `populate_groups` method
+
+## Protecting views with permissions
+In order to apply our permission restrictions, we defined `check_user_access_decorator`. It takes 1 parameter - set of permissions that user needs to have to access view. To use this decorator, all we need to do is put it on top of view function definition alogn with its parameter. Example usage may look like this:
+
+```
+@check_user_access_decorator(
+    {"Product_view_permission", "Product_change_permission"}
+)
+```
+This will ensure that user will have permission to view and change product. If so, normal view function will be called, otherwise `Response(status=403)` will be returned.
