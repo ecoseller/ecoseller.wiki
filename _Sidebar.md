@@ -13,6 +13,7 @@
 ### 1. Core
 
 * [[ Authorization | Authorization#core-part]]
+* [[ Permissions | Authorization#permissions]]
 
 ### 2. Dashboard
 
