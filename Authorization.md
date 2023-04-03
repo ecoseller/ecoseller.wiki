@@ -78,11 +78,11 @@ Logout page is using private axios instance to post request on `user/logout` end
 
 # Permissions
 Another important part of our authorization system are permissions. To explain this concept fully, we will go through following sections:
-1. DRF Permissions vs our permissions
-2. Roles config
-3. RolesManager
-4. Initial roles definitions and their loading
-5. Protecting views with permissions
+1. DRF Permissions vs our permissions ([section link](#drf-permissions-vs-our-permissions))
+2. Roles config ([section link](#roles-config))
+3. RolesManager ([section link](#rolesmanager))
+4. Initial roles definitions and their loading ([section link](#initial-roles-definitions-and-their-loading))
+5. Protecting views with permissions ([section link](#protecting-views-with-permissions))
 
 ## DRF Permissions vs our permissions
 To have better control over permissions representation and their grouping, we created 2 new models: 
