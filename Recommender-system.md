@@ -10,7 +10,7 @@ It does so in four steps.
 
 There might be a very large number of product variants in the eshop's catalog in order to select the best candidates by more complicated algorithms in reasonable time.
 
-This problem is solved by selecting a small subset of product variants based on a simple criterion. This is done by performing an ordered SQL query on all the product variants with a `LIMIT` clause.
+This problem is solved by selecting a small subset of product variants based on a simple criterion. This is done by performing an ordered `SQL` query on all the product variants with a `LIMIT` clause.
 
 ### Filtering
 
