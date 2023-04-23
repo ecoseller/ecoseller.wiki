@@ -24,7 +24,11 @@
 
 * [[ Authorization | Authorization#storefront-part]]
 
-### 4. Contribution
+### 4. Recommender system
+
+* [[ Recommender system | Recommender system ]]
+
+### 5. Contribution
 
 * [[ Github workflow | Github Workflow ]]
 
