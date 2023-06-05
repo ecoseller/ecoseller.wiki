@@ -59,7 +59,7 @@ As you can see, for every trigger you can setup list of events that will be perf
 
 * `HTTP` type: this action requires to have `method` and `url` provided. As the title says, `method` is mean as an HTTP Method. You can use all methods utilized by [Python `requests` module](https://requests.readthedocs.io/en/latest/).
 
-* `EMAIL` type: you can control sending e-mails using internal `email app`. Feel free to remove e-mail events that you don't want to be sent using the Django interface.
+* `EMAIL` type: you can control sending e-mails using internal `email app`. Feel free to remove e-mail events that you don't want to be sent using the Django interface.
 
 * `RECOMMENDER` type: if you don't want to use provided recommendation system feature, feel free to remove events providing data to the recommender.
 
