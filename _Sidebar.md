@@ -14,6 +14,7 @@
 
 * [[ Authorization | Authorization#core-part]]
 * [[ Permissions | Authorization#permissions]]
+* [[ Payment methods | Integrating-payment-methods ]]
 
 ### 2. Dashboard
 
