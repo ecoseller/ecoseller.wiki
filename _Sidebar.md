@@ -14,9 +14,9 @@
 
 * [[ Authorization | Authorization#core-part]]
 * [[ Permissions | Authorization#permissions]]
-* [[ Payment methods | Integrating-payment-methods ]]
-* [[ Notifications | Using-notification-API ]]
-* [[ Recommender API | Recommender-API ]]
+* [[ Payment methods | Integrating-payment-methods]]
+* [[ Notifications | Using-notification-API]]
+* [[ Recommender API | Recommender-API]]
 
 ### 2. Dashboard
 
